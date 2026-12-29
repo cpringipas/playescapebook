@@ -1,0 +1,30 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape the Book — Ξεκλείδωσε τον Server!</title>
+<meta name="description" content="204 ελληνικά παζλ σε 5 επίπεδα. Σκάναρε τον QR κωδικό του βιβλίου, γράψε την απάντηση και ξεκλείδωσε το αρχείο!">
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header><div class="logo">ESCAPE<b>_THE_BOOK</b></div><div>playescapebook.com</div></header>
+<div class="hero"><div style="font-size:54px">🕵️‍♂️💻🔐</div>
+<h1>ESCAPE<br><span>THE BOOK</span></h1>
+<div class="term">&gt; ΣΥΝΔΕΣΗ ΣΤΟΝ BOOK SERVER...<br>&gt; Ο <b>GLITCH</b> κλείδωσε 204 αρχεία σε 5 επίπεδα ασφαλείας!<br>&gt; Εσύ είσαι ο μικρός χάκερ. Λύσε τα παζλ. Ξεκλείδωσέ τα όλα.</div>
+<a class="btn" href="#play">▶ ΠΑΙΞΕ 5 ΔΩΡΕΑΝ ΠΑΖΛ</a><a class="btn alt" href="#books">📚 ΔΕΣ ΤΑ ΒΙΒΛΙΑ</a>
+<div class="progress"><div id="bar"></div></div><div id="progText"></div></div>
+
+<section id="play"><h2>🎮 Δωρεάν αποστολές</h2><div class="samples" id="samples"></div></section>
+<section id="books"><h2>🔐 Τα 5 επίπεδα ασφαλείας</h2><div class="grid" id="levels"></div></section>
+
+<section class="parent"><h2>Για γονείς</h2>
+<p><b>Escape the Book</b> είναι 5 έγχρωμα βιβλία παζλ στα ελληνικά. Κάθε σελίδα έχει ένα παζλ και έναν QR κωδικό: το παιδί σκανάρει, γράφει την απάντηση, παίρνει βοήθεια αν κολλήσει και ξεκλειδώνει το επόμενο αρχείο — χωρίς λογαριασμό και χωρίς διαφημίσεις.</p>
+<p>204 παζλ συνολικά: σκιές, κώδικες, εικόνες-λέξεις, φράσεις-γρίφοι και boss tests. Από εύκολα για 6 ετών έως δύσκολα για 12+.</p>
+<p><b>Σύντομα στο Amazon</b> σε έντυπο βιβλίο και ψηφιακό PDF.</p></section>
+<footer>&gt; ESCAPE_THE_BOOK // Μείνε έξυπνος. Ξεκλείδωσε τα πάντα._</footer></div>
+<script src="app.js"></script><script src="thumbs.js"></script><script>
+const FREE=['L1-05','L2-04','L3-03','L4-02','L5-10'];
+const LEVELS=[[1,'6–8',41],[2,'7–9',41],[3,'8–10',41],[4,'9–12',41],[5,'12+',40]];
+load().then(()=>{
+ const d=done();
+ $('samples').innerHTML=FREE.map(c=>{const s=DATA.find(x=>x.code===c);return `<a class="sample ${d.includes(c)?'done':''}" href="puzzle.html?c=${c}"><img src="${THUMBS[c]}" alt=""><br><b>Επίπεδο ${s.level}</b><br>${d.includes(c)?'⭐ Ξεκλειδώθηκε!':'🔒 Παίξε δωρεάν'}</a>`}).join('');
+ $('levels').innerHTML=LEVELS.map(([n,age,c])=>{const dc=d.filter(x=>x.startsWith('L'+n+'-')).length;return `<div class="card"><div class="lock">${n===5?'👾':'🔐'}</div><h3>Επίπεδο ${n}</h3><p>Ηλικίες ${age}<br>${c} παζλ · ⭐ ${dc}/${c}<br>Έγχρωμο βιβλίο + PDF<br>QR σε κάθε σελίδα</p><a class="btn" style="font-size:16px;padding:12px 18px" href="level.html?n=${n}">Δες τα παζλ</a><br><button class="btn alt" style="font-size:15px;padding:10px 16px" onclick="alert('Σύντομα στο Amazon!')">🛒 Σύντομα στο Amazon</button></div>`}).join('');
+ $('bar').style.width=(d.length/204*100)+'%';
+ $('progText').textContent=`Ξεκλείδωσες ${d.length} / 204 αρχεία ⭐`;
+});
+</script></body></html>

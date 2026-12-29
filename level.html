@@ -1,0 +1,18 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape the Book — Επίπεδο</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header><a class="logo" href="index.html" style="text-decoration:none;color:#e8fff2">ESCAPE<b>_THE_BOOK</b></a><a href="index.html">← Αρχική</a></header>
+<h2 id="title"></h2><p id="sub" style="text-align:center;color:#b9d8c5"></p>
+<div class="progress"><div id="bar"></div></div><p id="prog" style="text-align:center"></p>
+<div class="levelgrid" id="grid"></div>
+<footer>&gt; Σκάναρε τον QR κωδικό από το βιβλίο σου για να ξεκλειδώσεις κάθε αρχείο._</footer></div>
+<script src="app.js"></script><script>
+const n=+new URLSearchParams(location.search).get('n')||1;
+const AGES={1:'6–8',2:'7–9',3:'8–10',4:'9–12',5:'12+'};
+load().then(()=>{const items=DATA.filter(x=>x.level===n),d=done();
+ $('title').textContent=(n===5?'👾':'🔐')+` Επίπεδο ${n}`;
+ $('sub').textContent=`Ηλικίες ${AGES[n]} · ${items.length} αρχεία`;
+ const dc=items.filter(x=>d.includes(x.code)).length;
+ $('bar').style.width=(dc/items.length*100)+'%';$('prog').textContent=`⭐ ${dc} / ${items.length} ξεκλειδωμένα`;
+ $('grid').innerHTML=items.map(x=>`<a class="${d.includes(x.code)?'done':''}" href="puzzle.html?c=${x.code}">${d.includes(x.code)?'⭐':'🔒'}<br>${x.order}</a>`).join('');
+});
+</script></body></html>
